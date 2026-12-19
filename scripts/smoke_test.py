@@ -68,8 +68,46 @@ if count > 0:
 else:
     wa("No inline annotations found")
 
+sec("8. Governance Scheduler Heartbeats (CONTRACT §6)")
+# INVARIANT: every provisioned governance run appends a heartbeat line via
+# scripts/governance_heartbeat.py; this gate fails when a scheduler dies.
+# Adapt EXPECTED to your provisioned schedules: (run name, max age seconds).
+import datetime as _dt
+EXPECTED = (
+    # ("sweep_stale_locks", 10 * 60),        # e.g. every-60s sweeper
+    # ("standing_probe", 4 * 3600),          # e.g. hourly probe
+)
+HB_LOG = os.path.join(_root, "instance", "governance_heartbeat.log")
+if not EXPECTED:
+    wa("no expected scheduler heartbeats configured (adapt EXPECTED)")
+elif not os.path.isfile(HB_LOG):
+    no("heartbeat log missing — provisioned runs are not writing heartbeats", HB_LOG)
+else:
+    _lines = [ln for ln in open(HB_LOG).read().splitlines() if ln.strip()]
+    _now = _dt.datetime.now(_dt.timezone.utc)
+    for _name, _max_age in EXPECTED:
+        _last = next((ln.split("\t") for ln in reversed(_lines)
+                      if len(ln.split("\t")) == 3 and ln.split("\t")[1] == _name), None)
+        if _last is None:
+            no(f"{_name}: no heartbeat ever recorded")
+            continue
+        try:
+            _ts = _dt.datetime.fromisoformat(_last[0])
+            if _ts.tzinfo is None:
+                _ts = _ts.replace(tzinfo=_dt.timezone.utc)
+        except ValueError:
+            no(f"{_name}: unparseable heartbeat timestamp {_last[0]!r}")
+            continue
+        _age = (_now - _ts).total_seconds()
+        if _age > _max_age:
+            no(f"{_name} heartbeat STALE: {int(_age)}s old (max {int(_max_age)}s) — scheduler dead?", "\t".join(_last))
+        elif int(_last[2]) != 0:
+            no(f"{_name} last run FAILED (exit {_last[2]}) at {_last[0]}")
+        else:
+            ok(f"{_name} heartbeat fresh ({int(_age)}s old, exit 0)")
+
 if live:
-    sec("8. Live Checks")
+    sec("9. Live Checks")
     import urllib.request, ssl
     ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
     ok("PLACEHOLDER - implement live HTTPS checks")
