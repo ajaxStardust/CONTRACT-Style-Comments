@@ -165,7 +165,7 @@ CONSTRAINTS:
 
 TASKS:
 1. Verify the integrity of these files by confirming their presence and readability.
-2. Make NOTE of your top-three technical curiosities or structural concerns where the current project state might conflict with the 'Law' established in these documents.
+2. Note internally (do NOT output until Phase 2) your top-three technical curiosities or structural concerns where the current project state might conflict with the 'Law' established in these documents.
 
 NOTE: You will encounter LAST UPDATED stamps in the CONTRACT.md and adjacent files. Some LLM's ask about the signature shape. It should always be a signature to represnet the LLM doing the work, just like a Human must sign off on some types of work he does, you must not impersonate an LLM signature which does not reflect who you truly are. You are not writing signatures during this Phase, but you must be aware of what Model touched the codebase before you for your better understanding of its state.
 
