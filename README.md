@@ -3,6 +3,8 @@
 [![The Agentic Trivium – Contract-Style Comments](https://i.ytimg.com/vi_webp/flVrGyu2KjA/maxresdefault.webp)](https://www.youtube.com/playlist?list=PL4uFndsTW8Gcco8QCios5s9u4z7mnRLq-)
 > ▶️ **[Watch the Explainer Video: The Agentic Trivium](https://www.youtube.com/playlist?list=PL4uFndsTW8Gcco8QCios5s9u4z7mnRLq-)**
 
+> 🔒 **CSC 2.0 (MCP):** Want SHA-256 locked specs and scoped worker context over Model Context Protocol? See [**`csc-mcp`**](https://github.com/ajaxStardust/csc-mcp).
+
 
 Contract-Style-Comments (CSC) is a **domain-agnostic systems-thinking framework** that governs the interaction between human intent and stateless AI execution. It provides a structured, platform-independent boilerplate to ground AI coding agents in present-tense system law, operational truth, and presentation bounds.
 
